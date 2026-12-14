@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Found the Business. AI Helped Finance It. I Make $850k/yr</title>
+  <style>
+    :root {
+      --bg-deep: #030816;
+      --bg-mid: #07152e;
+      --bg-card: rgba(11, 27, 56, 0.72);
+      --bg-card-hover: rgba(15, 36, 74, 0.88);
+      --bg-elevated: rgba(16, 40, 82, 0.9);
+      --border-subtle: rgba(103, 169, 255, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.42);
+      --text-primary: #eaf2ff;
+      --text-body: #cbdcf5;
+      --text-muted: #8aa5ce;
+      --accent-sky: #38bdf8;
+      --accent-blue: #60a5fa;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --shadow-glow: 0 20px 60px rgba(2, 10, 28, 0.65), 0 0 40px rgba(56, 189, 248, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --body-size: 1.0625rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.72;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(37, 99, 235, 0.28), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 8%, rgba(14, 165, 233, 0.18), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(30, 58, 138, 0.35), transparent 70%),
+        linear-gradient(165deg, #020614 0%, #06132b 38%, #0a1e42 72%, #040c1f 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 34, 68, 0.7);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #818cf8);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      transition: width 0.08s linear;
+    }
+
+    /* Top utility navigation */
+    .topbar {
+      position: sticky;
+      top: 3px;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(4, 12, 30, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      flex-shrink: 0;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      background: rgba(9, 24, 52, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.85rem;
+      width: 210px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, width 0.25s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      width: 250px;
+    }
+
+    .btn-pill {
+      background: rgba(15, 38, 80, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-pill:hover,
+    .btn-pill.active {
+      border-color: var(--border-bright);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(14, 165, 233, 0.32));
+    }
+
+    /* Hero section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.25rem 1.5rem 2.25rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 2.75rem 2.5rem;
+      background:
+        linear-gradient(135deg, rgba(16, 44, 94, 0.85) 0%, rgba(8, 22, 50, 0.92) 55%, rgba(12, 34, 74, 0.85) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.26);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.2), transparent 45%);
+      pointer-events: none;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(37, 99, 235, 0.26);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      color: #bfe0ff;
+    }
+
+    .badge-muted {
+      background: rgba(15, 34, 68, 0.65);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 15%, #b8dcff 65%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      max-width: 72ch;
+      color: var(--text-body);
+      font-size: 1.08rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-box {
+      padding: 1.15rem 1.25rem;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(8, 22, 49, 0.85), rgba(14, 38, 80, 0.62));
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-value span {
+      color: var(--accent-sky);
+    }
+
+    .kpi-label {
+      margin-top: 0.25rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Main 2-column readable layout */
+    .workspace {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .workspace.focus-mode {
+      grid-template-columns: minmax(0, 820px);
+      justify-content: center;
+    }
+
+    .workspace.focus-mode .sidebar {
+      display: none;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      padding: 1.35rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-sky);
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.7rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+      background: rgba(37, 99, 235, 0.16);
+    }
+
+    .toc-link.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.32), rgba(56, 189, 248, 0.1));
+      border-left-color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    .toc-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .sidebar-source {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-source a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .sidebar-source a:hover {
+      text-decoration: underline;
+    }
+
+    /* Article content */
+    .article-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .section-card {
+      border-radius: 20px;
+      padding: 2rem 2.15rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 35px rgba(2, 8, 24, 0.42);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      scroll-margin-top: 84px;
+    }
+
+    .section-card:hover {
+      border-color: rgba(96, 165, 250, 0.32);
+      background: var(--bg-card-hover);
+    }
+
+    .section-card.hidden-by-search {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(103, 169, 255, 0.14);
+    }
+
+    .section-heading-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 750;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .timestamp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--accent-sky);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .timestamp-pill:hover {
+      background: rgba(56, 189, 248, 0.24);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .content-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      max-width: 72ch;
+    }
+
+    .content-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: var(--body-size);
+      color: var(--text-body);
+    }
+
+    .content-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-blue));
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+
+    .content-list strong {
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .inline-ts {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      text-decoration: none;
+      padding: 0.05rem 0.42rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      vertical-align: baseline;
+    }
+
+    .inline-ts:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+    }
+
+    .callout-grid {
+      margin-top: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .mini-stat {
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(6, 18, 42, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.16);
+    }
+
+    .mini-stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .mini-stat-val {
+      margin-top: 0.2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Interactive Calculators */
+    .tool-panel {
+      margin-top: 1.45rem;
+      padding: 1.4rem;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(6, 19, 44, 0.92), rgba(12, 34, 74, 0.75));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .tool-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.05rem;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.52rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 13, 32, 0.9);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent-sky);
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      padding: 0.48rem 0.92rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 22, 48, 0.85);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: rgba(125, 211, 252, 0.5);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+    }
+
+    .result-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(103, 169, 255, 0.14);
+    }
+
+    .res-item-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .res-item-val {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.15rem;
+    }
+
+    .res-item-val.good {
+      color: var(--accent-emerald);
+    }
+
+    .res-item-val.warn {
+      color: var(--accent-amber);
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 2.5rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-bright);
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    mark {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+      padding: 0 0.2rem;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .hero-card {
+        padding: 1.85rem 1.4rem;
+      }
+      .section-card {
+        padding: 1.5rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>AI Acquisition Playbook</span>
+      </a>
+      <div class="topbar-controls">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Filter topics (e.g. SBA, HVAC)..."
+            aria-label="Filter document sections"
+          />
+        </div>
+        <button type="button" class="btn-pill" id="fontDownBtn" title="Decrease text size">A-</button>
+        <button type="button" class="btn-pill" id="fontUpBtn" title="Increase text size">A+</button>
+        <button type="button" class="btn-pill" id="focusBtn" title="Toggle distraction-free reading">Focus Mode</button>
+        <a
+          class="btn-pill"
+          href="https://www.youtube.com/watch?v=eGM1f_k7bSQ"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Watch Source ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <div class="meta-row">
+        <span class="badge">Business / Entrepreneurship</span>
+        <span class="badge badge-muted">Created Jul 19, 2026</span>
+        <span class="badge badge-muted">7 Core Sections · Interactive Guide</span>
+      </div>
+      <h1>AI found the business. AI helped finance it. I make $850k/yr</h1>
+      <p class="hero-subtitle">
+        A structured, readable breakdown of how artificial intelligence compresses weeks of small-business acquisition screening, weighted cash-flow valuation, and SBA financing design into a 15-minute analytical workflow—without replacing human judgment.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-value"><span>$850k+</span>/yr</div>
+          <div class="kpi-label">Annual cash flow generated across 7 acquired businesses (00:00:34)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value">~<span>15 min</span></div>
+          <div class="kpi-label">To identify deals &amp; draft financing vs. hours/months manually (00:00:22)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value"><span>15–35%</span></div>
+          <div class="kpi-label">Target cash-flow margin on $500K–$5M revenue businesses (00:02:20)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value"><span>2x–4x</span></div>
+          <div class="kpi-label">Preliminary valuation multiple on weighted cash flow (00:03:18)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace" id="workspace">
+    <aside class="sidebar" aria-label="Document Outline">
+      <div class="sidebar-title">Contents</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link active" href="#sec-1"><span>1. Acquisition Efficiency</span><span class="toc-time">00:00</span></a></li>
+        <li><a class="toc-link" href="#sec-2"><span>2. Traditional Challenges</span><span class="toc-time">00:48</span></a></li>
+        <li><a class="toc-link" href="#sec-3"><span>3. Leveraging AI Analysis</span><span class="toc-time">01:33</span></a></li>
+        <li><a class="toc-link" href="#sec-4"><span>4. Criteria &amp; Screening</span><span class="toc-time">02:04</span></a></li>
+        <li><a class="toc-link" href="#sec-5"><span>5. Valuation Methodology</span><span class="toc-time">05:51</span></a></li>
+        <li><a class="toc-link" href="#sec-6"><span>6. Financing Structures</span><span class="toc-time">07:28</span></a></li>
+        <li><a class="toc-link" href="#sec-7"><span>7. Role of AI</span><span class="toc-time">09:24</span></a></li>
+      </ul>
+
+      <div class="sidebar-source">
+        <strong>Source Material</strong><br />
+        Video: <a href="https://www.youtube.com/watch?v=eGM1f_k7bSQ" target="_blank" rel="noopener noreferrer">YouTube Walkthrough ↗</a><br />
+        <span>Updated Jul 19, 2026</span>
+      </div>
+    </aside>
+
+    <div class="article-column" id="articleColumn">
+      <div class="empty-search" id="emptySearch">
+        No sections matched your filter. Clear the search box to show all 7 sections.
+      </div>
+
+      <!-- Section 1 -->
+      <article class="section-card" id="sec-1" data-section>
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">01</span>
+            <h2>Business Acquisition Efficiency</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=0s" target="_blank" rel="noopener noreferrer">▶ 00:00:00</a>
+        </div>
+        <ul class="content-list">
+          <li>
+            <strong>15-Minute Deal &amp; Financing Loop:</strong> Artificial intelligence can be used to identify business acquisition opportunities and develop financing structures in approximately <strong>15 minutes</strong>, a process that previously required several hours of manual labor
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=22s" target="_blank" rel="noopener noreferrer">00:00:22</a>.
+          </li>
+          <li>
+            <strong>Portfolio Cash Flow Scale:</strong> Seven businesses currently generate over <strong>$850,000 in annual cash flow</strong> using these acquisition methods
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=34s" target="_blank" rel="noopener noreferrer">00:00:34</a>.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Section 2 -->
+      <article class="section-card" id="sec-2" data-section>
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">02</span>
+            <h2>Traditional Acquisition Challenges</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=48s" target="_blank" rel="noopener noreferrer">▶ 00:00:48</a>
+        </div>
+        <ul class="content-list">
+          <li>
+            <strong>Manual Listing &amp; Spreadsheet Bottleneck:</strong> Historically, acquiring a business involved manually reviewing listings on platforms like <strong>BizBuySell</strong>, researching industries and competitors, and calculating financial projections by hand
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=59s" target="_blank" rel="noopener noreferrer">00:00:59</a>.
+          </li>
+          <li>
+            <strong>Heavy Time Cost Before First Offer:</strong> For individuals with a finance background, identifying a single viable deal typically required <strong>15 to 20 hours of work</strong> spread over several weeks, while those without experience often spent <strong>months</strong> before making an initial offer
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=75s" target="_blank" rel="noopener noreferrer">00:01:15</a>.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Section 3 -->
+      <article class="section-card" id="sec-3" data-section>
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">03</span>
+            <h2>Leveraging AI for Analysis</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=93s" target="_blank" rel="noopener noreferrer">▶ 00:01:33</a>
+        </div>
+        <ul class="content-list">
+          <li>
+            <strong>End-to-End Analytical Pipeline:</strong> AI tools can process specific acquisition criteria to analyze listings, conduct industry research, determine valuations, and draft financing structures
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=93s" target="_blank" rel="noopener noreferrer">00:01:33</a>.
+          </li>
+          <li>
+            <strong>Tireless Research Consistency:</strong> AI functions as a continuous research assistant that maintains consistency by not skipping steps or becoming fatigued, allowing users to accelerate their existing acquisition strategies without replacing their personal expertise
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=105s" target="_blank" rel="noopener noreferrer">00:01:45</a>.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Section 4 -->
+      <article class="section-card" id="sec-4" data-section>
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">04</span>
+            <h2>Business Acquisition Criteria and Screening</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=124s" target="_blank" rel="noopener noreferrer">▶ 00:02:04</a>
+        </div>
+        <ul class="content-list">
+          <li>
+            <strong>Revenue &amp; Margin Filter:</strong> A "deal hunter" prompt for AI is designed to identify businesses with <strong>$500,000 to $5 million</strong> in revenue and a cash flow margin between <strong>15% and 35%</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=140s" target="_blank" rel="noopener noreferrer">00:02:20</a>.
+          </li>
+          <li>
+            <strong>Essential, Management-Led Targets:</strong> Ideal targets are recession-resistant, essential service businesses—such as <strong>HVAC, plumbing, or waste management</strong>—that feature recurring revenue and an existing management team
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=153s" target="_blank" rel="noopener noreferrer">00:02:33</a>.
+          </li>
+          <li>
+            <strong>Automated Scoring &amp; Red Flags:</strong> The AI filters listings to calculate financial ratios, identify red flags like declining cash flow or heavy owner involvement, and assign an attractiveness score
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=170s" target="_blank" rel="noopener noreferrer">00:02:50</a>.
+          </li>
+          <li>
+            <strong>Comprehensive Acquisition Memo:</strong> A follow-up prompt generates a comprehensive acquisition memo, including industry analysis, risk assessment, and a preliminary valuation based on a <strong>2x to 4x cash flow multiple</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=198s" target="_blank" rel="noopener noreferrer">00:03:18</a>.
+          </li>
+        </ul>
+
+        <div class="callout-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Target Revenue</div>
+            <div class="mini-stat-val">$500K – $5M</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Cash Flow Margin</div>
+            <div class="mini-stat-val">15% – 35%</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Target Sectors</div>
+            <div class="mini-stat-val">HVAC · Plumbing · Waste</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Key Disqualifiers</div>
+            <div class="mini-stat-val">Declining CF · Owner-Dependent</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 5 -->
+      <article class="section-card" id="sec-5" data-section>
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">05</span>
+            <h2>Financial Valuation Methodology</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=351s" target="_blank" rel="noopener noreferrer">▶ 00:05:51</a>
+        </div>
+        <ul class="content-list">
+          <li>
+            <strong>3-Year Weighted Cash Flow (50 / 30 / 20):</strong> A financial analyzer prompt applies a specific valuation methodology that weights cash flow over three years, assigning <strong>50% to the most recent year</strong>, <strong>30% to the second</strong>, and <strong>20% to the third</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=376s" target="_blank" rel="noopener noreferrer">00:06:16</a>.
+          </li>
+          <li>
+            <strong>Fair Value &amp; Opening Offer Anchor:</strong> The AI determines a fair market value range and recommends an offer price, typically suggesting a starting point <strong>15% to 20% below fair value</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=390s" target="_blank" rel="noopener noreferrer">00:06:30</a>.
+          </li>
+          <li>
+            <strong>Risk Diagnostics &amp; Transparency:</strong> This automated analysis identifies risks such as <strong>customer concentration exceeding 20%</strong> and provides an educational breakdown of how the valuation was derived
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=404s" target="_blank" rel="noopener noreferrer">00:06:44</a>.
+          </li>
+        </ul>
+
+        <!-- Interactive Valuation Calculator -->
+        <div class="tool-panel" aria-label="Weighted Cash Flow Valuation Calculator">
+          <div class="tool-title">
+            <span>Interactive Weighted Valuation &amp; Offer Calculator</span>
+            <span class="badge badge-muted">50% / 30% / 20% Formula</span>
+          </div>
+          <p class="tool-desc">Test the exact 3-year weighting, 2x–4x multiple range, and 15%–20% opening offer discount from the document.</p>
+          <div class="input-grid">
+            <div class="field">
+              <label for="cfYear1">Most Recent Year CF ($ · 50%)</label>
+              <input type="number" id="cfYear1" value="320000" step="10000" min="0" />
+            </div>
+            <div class="field">
+              <label for="cfYear2">Prior Year 2 CF ($ · 30%)</label>
+              <input type="number" id="cfYear2" value="290000" step="10000" min="0" />
+            </div>
+            <div class="field">
+              <label for="cfYear3">Prior Year 3 CF ($ · 20%)</label>
+              <input type="number" id="cfYear3" value="260000" step="10000" min="0" />
+            </div>
+            <div class="field">
+              <label for="revInput">Annual Revenue ($)</label>
+              <input type="number" id="revInput" value="1400000" step="25000" min="1" />
+            </div>
+            <div class="field">
+              <label for="multInput">Cash Flow Multiple (2x–4x)</label>
+              <input type="number" id="multInput" value="3.0" step="0.25" min="1.5" max="5" />
+            </div>
+          </div>
+          <div class="result-strip">
+            <div>
+              <div class="res-item-label">Weighted Cash Flow</div>
+              <div class="res-item-val" id="outWeightedCf">$299,000</div>
+            </div>
+            <div>
+              <div class="res-item-label">Cash Flow Margin</div>
+              <div class="res-item-val good" id="outMargin">22.9% (Target)</div>
+            </div>
+            <div>
+              <div class="res-item-label">Estimated Fair Value</div>
+              <div class="res-item-val" id="outFairVal">$897,000</div>
+            </div>
+            <div>
+              <div class="res-item-label">Starting Offer (-20% to -15%)</div>
+              <div class="res-item-val good" id="outOfferRange">$717,600 – $762,450</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 6 -->
+      <article class="section-card" id="sec-6" data-section>
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">06</span>
+            <h2>Financing Structures</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=448s" target="_blank" rel="noopener noreferrer">▶ 00:07:28</a>
+        </div>
+        <ul class="content-list">
+          <li>
+            <strong>Three Financing Variations:</strong> A deal structure prompt generates three financing variations: <strong>maximum SBA leverage (90% SBA loan, 10% seller note)</strong>, a <strong>traditional structure (90% SBA, 10% cash down)</strong>, and a <strong>private investor model</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=488s" target="_blank" rel="noopener noreferrer">00:08:08</a>.
+          </li>
+          <li>
+            <strong>Debt Service &amp; Return Modeling:</strong> The AI calculates total cash requirements, monthly debt service at current SBA rates of <strong>8% to 10%</strong>, and first-year cash-on-cash returns
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=501s" target="_blank" rel="noopener noreferrer">00:08:21</a>.
+          </li>
+          <li>
+            <strong>Formula-Driven Spreadsheets:</strong> Users can utilize these outputs to create downloadable spreadsheets with built-in formulas to toggle between different financing strategies
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=553s" target="_blank" rel="noopener noreferrer">00:09:13</a>.
+          </li>
+        </ul>
+
+        <!-- Interactive Deal Structure Switcher -->
+        <div class="tool-panel" aria-label="SBA Deal Structure Simulator">
+          <div class="tool-title">
+            <span>Interactive Financing Structure Toggle</span>
+            <span class="badge badge-muted">10-Yr Amortized SBA Illustration</span>
+          </div>
+          <p class="tool-desc">Toggle between the 3 structures from the video at 8%–10% SBA rates (linked to your weighted cash flow above or custom offer price).</p>
+
+          <div class="tab-row" role="tablist">
+            <button type="button" class="tab-btn active" data-mode="max-sba">1. Max SBA Leverage (90% SBA / 10% Seller Note)</button>
+            <button type="button" class="tab-btn" data-mode="traditional">2. Traditional (90% SBA / 10% Cash Down)</button>
+            <button type="button" class="tab-btn" data-mode="investor">3. Private Investor Model (90% SBA / 10% Investor)</button>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="dealPrice">Purchase Price ($)</label>
+              <input type="number" id="dealPrice" value="760000" step="10000" min="50000" />
+            </div>
+            <div class="field">
+              <label for="sbaRate">SBA Interest Rate (8%–10%)</label>
+              <input type="number" id="sbaRate" value="9.0" step="0.25" min="6" max="14" />
+            </div>
+            <div class="field">
+              <label for="sellerTerms">Seller Note / Investor Share Note</label>
+              <input type="text" id="sellerTerms" value="10% Standby Seller Note" readonly />
+            </div>
+          </div>
+
+          <div class="result-strip">
+            <div>
+              <div class="res-item-label">Buyer Cash Required</div>
+              <div class="res-item-val good" id="finCashReq">$0</div>
+            </div>
+            <div>
+              <div class="res-item-label">SBA Loan Amount (90%)</div>
+              <div class="res-item-val" id="finLoanAmt">$684,000</div>
+            </div>
+            <div>
+              <div class="res-item-label">Monthly SBA Debt Service</div>
+              <div class="res-item-val" id="finMonthlyDebt">$8,665</div>
+            </div>
+            <div>
+              <div class="res-item-label">Est. Yr-1 Net Cash Flow / CoC</div>
+              <div class="res-item-val good" id="finYr1">$195,020 (∞%)</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 7 -->
+      <article class="section-card" id="sec-7" data-section>
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">07</span>
+            <h2>The Role of AI in Acquisition</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=564s" target="_blank" rel="noopener noreferrer">▶ 00:09:24</a>
+        </div>
+        <ul class="content-list">
+          <li>
+            <strong>Institutional-Grade Analysis Part-Time:</strong> AI tools allow individuals without private equity or investment banking backgrounds to perform professional-level deal analysis in their spare time
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=569s" target="_blank" rel="noopener noreferrer">00:09:29</a>.
+          </li>
+          <li>
+            <strong>Tool, Not Replacement:</strong> While AI accelerates the analysis process and helps prevent errors, it serves as a tool rather than a replacement for <strong>human judgment, negotiation, and business management</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=610s" target="_blank" rel="noopener noreferrer">00:10:10</a>.
+          </li>
+          <li>
+            <strong>Weeks Instead of Months:</strong> The use of these prompts enables users to identify opportunities and make offers in <strong>weeks rather than months</strong> by eliminating the need for manual spreadsheet work
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=eGM1f_k7bSQ&t=636s" target="_blank" rel="noopener noreferrer">00:10:36</a>.
+          </li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>Based directly on <em>"AI found the business. AI helped finance it. I make $850k/yr"</em> (Created Jul 19, 2026)</span>
+    <a href="https://www.youtube.com/watch?v=eGM1f_k7bSQ" target="_blank" rel="noopener noreferrer">Original YouTube Video ↗</a>
+  </footer>
+
+  <script>
+    (function () {
+      const progressFill = document.getElementById("progressFill");
+      const searchInput = document.getElementById("searchInput");
+      const cards = Array.from(document.querySelectorAll("[data-section]"));
+      const emptySearch = document.getElementById("emptySearch");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const workspace = document.getElementById("workspace");
+      const focusBtn = document.getElementById("focusBtn");
+      const fontUpBtn = document.getElementById("fontUpBtn");
+      const fontDownBtn = document.getElementById("fontDownBtn");
+
+      // Scroll progress bar
+      function updateProgress() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // Active TOC highlight via IntersectionObserver
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+      );
+      cards.forEach((card) => observer.observe(card));
+
+      // Search filter
+      searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const match = !query || text.includes(query);
+          card.classList.toggle("hidden-by-search", !match);
+          if (match) visible += 1;
+        });
+        emptySearch.style.display = visible === 0 ? "block" : "none";
+      });
+
+      // Focus mode toggle
+      focusBtn.addEventListener("click", () => {
+        const isFocus = workspace.classList.toggle("focus-mode");
+        focusBtn.classList.toggle("active", isFocus);
+        focusBtn.textContent = isFocus ? "Show Outline" : "Focus Mode";
+      });
+
+      // Readable font-size controls
+      let fontSizeRem = 1.0625;
+      function applyFontSize() {
+        document.documentElement.style.setProperty("--body-size", fontSizeRem + "rem");
+      }
+      fontUpBtn.addEventListener("click", () => {
+        fontSizeRem = Math.min(1.3125, +(fontSizeRem + 0.0625).toFixed(4));
+        applyFontSize();
+      });
+      fontDownBtn.addEventListener("click", () => {
+        fontSizeRem = Math.max(0.9375, +(fontSizeRem - 0.0625).toFixed(4));
+        applyFontSize();
+      });
+
+      // Valuation Calculator (50/30/20 weighting)
+      const cf1 = document.getElementById("cfYear1");
+      const cf2 = document.getElementById("cfYear2");
+      const cf3 = document.getElementById("cfYear3");
+      const revInput = document.getElementById("revInput");
+      const multInput = document.getElementById("multInput");
+
+      const outWeightedCf = document.getElementById("outWeightedCf");
+      const outMargin = document.getElementById("outMargin");
+      const outFairVal = document.getElementById("outFairVal");
+      const outOfferRange = document.getElementById("outOfferRange");
+
+      // Financing simulator elements
+      const dealPriceInput = document.getElementById("dealPrice");
+      const sbaRateInput = document.getElementById("sbaRate");
+      const sellerTermsInput = document.getElementById("sellerTerms");
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const finCashReq = document.getElementById("finCashReq");
+      const finLoanAmt = document.getElementById("finLoanAmt");
+      const finMonthlyDebt = document.getElementById("finMonthlyDebt");
+      const finYr1 = document.getElementById("finYr1");
+
+      let activeMode = "max-sba";
+      let latestWeightedCf = 299000;
+
+      function fmtUSD(n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+
+      function updateValuation() {
+        const y1 = Math.max(0, Number(cf1.value) || 0);
+        const y2 = Math.max(0, Number(cf2.value) || 0);
+        const y3 = Math.max(0, Number(cf3.value) || 0);
+        const rev = Math.max(1, Number(revInput.value) || 1);
+        const mult = Math.max(0.5, Number(multInput.value) || 3);
+
+        latestWeightedCf = y1 * 0.5 + y2 * 0.3 + y3 * 0.2;
+        const marginPct = (y1 / rev) * 100;
+        const fairVal = latestWeightedCf * mult;
+        const offerLow = fairVal * 0.80;
+        const offerHigh = fairVal * 0.85;
+
+        outWeightedCf.textContent = fmtUSD(latestWeightedCf);
+        const inBand = marginPct >= 15 && marginPct <= 35;
+        outMargin.textContent = marginPct.toFixed(1) + "% " + (inBand ? "(In 15–35% Band)" : "(Outside 15–35%)");
+        outMargin.className = "res-item-val " + (inBand ? "good" : "warn");
+        outFairVal.textContent = fmtUSD(fairVal);
+        outOfferRange.textContent = fmtUSD(offerLow) + " – " + fmtUSD(offerHigh);
+
+        updateFinancing();
+      }
+
+      function calcMonthlyPI(principal, annualRatePct, years) {
+        const r = (annualRatePct / 100) / 12;
+        const n = years * 12;
+        if (r === 0) return principal / n;
+        return (principal * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
+      }
+
+      function updateFinancing() {
+        const price = Math.max(0, Number(dealPriceInput.value) || 0);
+        const rate = Math.max(0.1, Number(sbaRateInput.value) || 9.0);
+        const sbaLoan = price * 0.90;
+        const tenPct = price * 0.10;
+        const monthlySba = calcMonthlyPI(sbaLoan, rate, 10);
+        const annualDebt = monthlySba * 12;
+        const yr1NetCf = latestWeightedCf - annualDebt;
+
+        let buyerCash = 0;
+        let noteLabel = "";
+        let cocText = "";
+
+        if (activeMode === "max-sba") {
+          buyerCash = 0;
+          noteLabel = "10% Seller Note (" + fmtUSD(tenPct) + ")";
+          cocText = "0% Cash Down";
+        } else if (activeMode === "traditional") {
+          buyerCash = tenPct;
+          noteLabel = "10% Buyer Cash Down (" + fmtUSD(tenPct) + ")";
+          const coc = buyerCash > 0 ? (yr1NetCf / buyerCash) * 100 : 0;
+          cocText = coc.toFixed(1) + "% CoC";
+        } else {
+          buyerCash = 0;
+          noteLabel = "10% Private Investor Equity (" + fmtUSD(tenPct) + ")";
+          cocText = "Investor Funded";
+        }
+
+        sellerTermsInput.value = noteLabel;
+        finCashReq.textContent = fmtUSD(buyerCash);
+        finCashReq.className = "res-item-val " + (buyerCash === 0 ? "good" : "");
+        finLoanAmt.textContent = fmtUSD(sbaLoan);
+        finMonthlyDebt.textContent = fmtUSD(monthlySba) + "/mo";
+        finYr1.textContent = fmtUSD(yr1NetCf) + "/yr (" + cocText + ")";
+        finYr1.className = "res-item-val " + (yr1NetCf >= 0 ? "good" : "warn");
+      }
+
+      [cf1, cf2, cf3, revInput, multInput].forEach((el) => el.addEventListener("input", updateValuation));
+      [dealPriceInput, sbaRateInput].forEach((el) => el.addEventListener("input", updateFinancing));
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeMode = btn.dataset.mode;
+          updateFinancing();
+        });
+      });
+
+      updateValuation();
+    })();
+  </script>
+</body>
+</html>
